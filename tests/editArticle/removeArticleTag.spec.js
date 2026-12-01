@@ -1,11 +1,21 @@
 import { test } from '../_fixtures/fixtures';
 import { signUpUser } from '../../src/ui/actions/auth/signUpUser';
-import { createNewArticle } from '../../src/ui/actions/article/createNewArticle';
 
-test.beforeEach(async ({ page, user, articleWithOneTag }) => {
-  await signUpUser(page, user);
-  await createNewArticle(page, articleWithOneTag);
-});
+test.beforeEach(
+  async ({
+    page,
+    user,
+    articleWithOneTag,
+    homePage,
+    createArticlePage,
+    viewArticlePage,
+  }) => {
+    await signUpUser(page, user);
+    await homePage.clickNewArticleLink();
+    await createArticlePage.submitCreateArticleForm(articleWithOneTag);
+    await viewArticlePage.assertArticleTitleIsVisible(articleWithOneTag.title);
+  },
+);
 
 test('Remove an article tag for the existing article with tag', async ({
   articleWithOneTag,

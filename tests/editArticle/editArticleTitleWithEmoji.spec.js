@@ -1,12 +1,22 @@
 import { test } from '../_fixtures/fixtures';
 import { signUpUser } from '../../src/ui/actions/auth/signUpUser';
-import { createNewArticle } from '../../src/ui/actions/article/createNewArticle';
 import { generateNewArticleData } from '../../src/common/testData/generateNewArticleData';
 
-test.beforeEach(async ({ page, user, articleWithoutTags }) => {
-  await signUpUser(page, user);
-  await createNewArticle(page, articleWithoutTags);
-});
+test.beforeEach(
+  async ({
+    page,
+    user,
+    articleWithoutTags,
+    homePage,
+    createArticlePage,
+    viewArticlePage,
+  }) => {
+    await signUpUser(page, user);
+    await homePage.clickNewArticleLink();
+    await createArticlePage.submitCreateArticleForm(articleWithoutTags);
+    await viewArticlePage.assertArticleTitleIsVisible(articleWithoutTags.title);
+  },
+);
 
 test('Edit the article title by adding an emoji', async ({
   logger,
