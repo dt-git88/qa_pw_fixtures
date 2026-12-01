@@ -4,13 +4,20 @@ import { ViewArticlePage } from '../../src/ui/pages/article/ViewArticlePage';
 import { EditArticlePage } from '../../src/ui/pages/article/EditArticlePage';
 import { generateNewArticleData } from '../../src/common/testData/generateNewArticleData';
 
+type ArticleData = {
+  title: string;
+  description: string;
+  text: string;
+  tags: string[];
+};
+
 export const test = genericTest.extend<{
-  createArticlePage;
-  viewArticlePage;
-  editArticlePage;
-  articleWithoutTags;
-  articleWithOneTag;
-  articleWithTwoTags;
+  createArticlePage: CreateArticlePage;
+  viewArticlePage: ViewArticlePage;
+  editArticlePage: EditArticlePage;
+  articleWithoutTags: ArticleData;
+  articleWithOneTag: ArticleData;
+  articleWithTwoTags: ArticleData;
 }>({
   createArticlePage: async ({ page }, use) => {
     const createArticlePage = new CreateArticlePage(page);
