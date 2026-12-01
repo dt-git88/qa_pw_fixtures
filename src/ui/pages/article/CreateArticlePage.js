@@ -6,6 +6,7 @@ export class CreateArticlePage {
     this.titleField = page.getByPlaceholder('Article Title');
     this.descriptionField = page.getByPlaceholder(`What's this article about?`);
     this.textField = page.getByPlaceholder('Write your article (in markdown)');
+    this.tagField = page.getByPlaceholder('Enter tags');
     this.publishArticleButton = page.getByRole('button', {
       name: 'Publish Article',
     });
@@ -27,6 +28,27 @@ export class CreateArticlePage {
   async fillTextField(text) {
     await test.step(`Fill the 'Text' field`, async () => {
       await this.textField.fill(text);
+    });
+  }
+
+  async fillTagField(tag) {
+    await test.step(`Fill the 'Tags' field`, async () => {
+      await this.tagField.fill(tag);
+      await this.page.keyboard.press('Enter');
+    });
+  }
+
+  async submitCreateArticleForm(article) {
+    await test.step(`Submit the 'Create article' form`, async () => {
+      await this.fillTitleField(article.title);
+      await this.fillDescriptionField(article.description);
+      await this.fillTextField(article.text);
+
+      for (const tag of article.tags ?? []) {
+        await this.fillTagField(tag);
+      }
+
+      await this.clickPublishArticleButton();
     });
   }
 
