@@ -40,11 +40,13 @@ export class CreateArticlePage {
 
   async submitCreateArticleForm(article) {
     await test.step(`Submit the 'Create article' form`, async () => {
-      await this.fillTitleField(article.title);
-      await this.fillDescriptionField(article.description);
-      await this.fillTextField(article.text);
+      const { title, description, text, tags = [] } = article;
 
-      for (const tag of article.tags ?? []) {
+      await this.fillTitleField(title);
+      await this.fillDescriptionField(description);
+      await this.fillTextField(text);
+
+      for (const tag of tags) {
         await this.fillTagField(tag);
       }
 
